@@ -29,7 +29,7 @@ dependencies = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "BOBcat_website.settings"
-pythonpath = ["BOBcat_website"]
+pythonpath = ["BOBcat_website", "scripts"]
 testpaths = ["tests"]
 # network tests need the live stack / external services; a bare `pytest`
 # should not run them. `pytest -m network` still overrides this default.

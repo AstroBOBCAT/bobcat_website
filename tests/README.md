@@ -33,6 +33,15 @@ No network, no database connection.
   numeric expectations as `test_calc.py`, plus its `CalcError` behavior.
 - **`test_adql.py`** — `mainpage/adql.py`: ADQL→pg_sphere geometry translation
   and argument parsing.
+- **`test_tap_summary.py`** — the network-free logic in
+  `../scripts/tap_summary.py`: statistics, numeric/identifier column
+  classification, identifier whitelisting and report rendering.
+- **`test_tap_summary_astropy.py`** — the astropy-based TAP transport in
+  `../scripts/tap_summary_astropy.py`, driven with canned VOTable documents and
+  a faked `urlopen`: QUERY_STATUS, overflow detection, error bodies, retries.
+- **`test_bobcat_db.py`** — `../scripts/bobcat_db.py`: `.db_info` parsing, role
+  selection, host/port resolution and error messages, against a stubbed
+  `psycopg2.connect`.
 - **`test_ingest_pure.py`** — the network/DB-free helpers in
   `BOBcat_utils/ingest.py` (URL building, sheet-key extraction, cell parsing).
   Importing pulls in Django, hence the dummy secret key from pytest config.
@@ -48,6 +57,19 @@ Bring the stack up first (`docker compose up`). Base URL defaults to
 - **`test_live_endpoints.py`** — HTTP smoke tests through nginx: Django pages on
   `/` and the TAP metadata endpoints (`/tap/availability`, `/tap/capabilities`,
   `/tap/tables`).
+- **`test_tap_summary_live.py`** — `../scripts/tap_summary.py` against the live
+  service: TAP_SCHEMA discovery, the ADQL it generates (including quoted
+  reserved-word columns), and a cross-check of its statistics against ADQL's
+  own `MIN`/`MAX`/`AVG`/`COUNT`.
+- **`test_tap_summary_astropy_live.py`** — `../scripts/tap_summary_astropy.py`
+  against the live service, plus equivalence with the pyvo implementation (same
+  statistics, same report, same JSON).
+- **`test_bobcat_db_live.py`** — `../scripts/bobcat_db.py` against the live
+  database on the published port: both roles, the read-only role refusing
+  writes, and the documented usage patterns.
+- **`test_plot_histogram_live.py`** — `../scripts/plot_histogram.py` against the
+  live database: column fetching and validation, and the PNG it writes. Skipped
+  if matplotlib is not installed.
 - **`test_tap_protocol.py`** — deeper TAP-protocol tests via **pyvo** (VOSI,
   sync/async ADQL, UWS job lifecycle). Passing means the endpoint is usable by
   real VO clients (TOPCAT, astroquery, pyvo). Skipped automatically if `pyvo`

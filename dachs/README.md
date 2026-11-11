@@ -52,3 +52,9 @@ same data the website serves.
 
 - Routed to the outside world by `../nginx/nginx.conf` (`/tap`, `/__system__`).
 - Exercised by the TAP integration tests in `../tests/integration/`.
+- `../scripts/tap_summary.py` summarizes the catalog's numeric columns through
+  this endpoint (see `../scripts/README.md`).
+- `TAP_todo.xml` — changes this endpoint still needs before it is announced to
+  outside users (discoverability, service metadata, example queries, a few
+  schema decisions). Each item records the command that demonstrates it, so the
+  list can be re-checked against a live stack.

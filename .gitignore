@@ -7,3 +7,4 @@ BOBcat_website/staticfiles/
 .claude/
 *.sqlite3
 SECURITY_TODO.md
+docker-compose.override.yml
