@@ -48,6 +48,9 @@ PARAM_TO_FIELD = {
     "inclination": "inclination",
     "semi-major axis": "semimajor_axis",
     "separation": "separation",
+    "angular separation": "angular_separation",
+    "paper redshift": "paper_redshift",
+    "orbital period": "orb_period",
     "period epoch": "orb_period_epoch",
     "orbital period (earth frame)": "orb_period",
     "Summary/notes on source": "summary",
@@ -66,6 +69,8 @@ VALID_RANGES = {
     "inclination": (0, 90),
     "semi-major axis": (0, 1000),
     "separation": (0, 1000),
+    "angular separation": (0.00000001,7200),
+    "paper redshift": (0,100),
     "period epoch": (40000, 70000),
 }
 
@@ -75,7 +80,7 @@ VALID_ERROR_TYPES = {et[0] for et in ERROR_TYPE_CHOICES}
 _NUMERIC_PARAMS = [
     "eccentricity", "log(m1)", "log(m2)", "log(total mass)",
     "log(chirp mass)", "log(reduced mass)", "q", "inclination",
-    "semi-major axis", "separation", "orbital period (earth frame)",
+    "semi-major axis", "separation", "angular separation", "paper redshift", "orbital period (earth frame)",
 ]
 
 # When True, a sheet value for any of _NUMERIC_PARAMS is only used to fill

@@ -1,6 +1,5 @@
 from django.db import models
 
-
 WAVEBAND_CHOICES = [
     ('radio', 'Radio'),
     ('infrared', 'Infrared'),
@@ -119,6 +118,8 @@ class BinaryModel(models.Model):
     inclination = models.FloatField(null=True, blank=True, help_text="Orbital inclination in degrees")
     semimajor_axis = models.FloatField(null=True, blank=True, help_text="Semimajor axis in parsecs")
     separation = models.FloatField(null=True, blank=True, help_text="Projected separation in parsecs")
+    angular_separation = models.FloatField(null=True, blank=True, help_text="Angular projected separation in arcseconds")
+    paper_redshift = models.FloatField(null=True, blank=True, help_text="Redshift used in paper for source computations")
     orb_period = models.FloatField(
         null=True, blank=True,
         help_text="Earth-frame orbital period in years",

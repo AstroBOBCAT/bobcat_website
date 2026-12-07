@@ -95,6 +95,8 @@ ALL_COLUMNS = [
     {"key": "inclination",         "label": "Inclination",         "default": False},
     {"key": "semimajor_axis",      "label": "Semimajor Axis",      "default": False},
     {"key": "separation",          "label": "Separation",          "default": False},
+    {"key": "angular_separation",  "label": "Angular Separation",  "default": False},
+    {"key": "paper_redshift",      "label": "Paper Redshift",        "default": False},
     {"key": "orb_period",       "label": "Orbital Period",      "default": False},
     {"key": "orb_period_epoch", "label": "Period Epoch",        "default": False},
     {"key": "gw_strain",           "label": "log(GW Strain)",           "default": True},
@@ -106,7 +108,7 @@ ALL_COLUMNS = [
 
 CANDIDATE_FLOAT_FIELDS = ["jra", "jdec", "redshift"]
 MASS_FIELDS   = ["m1", "m2", "mtot", "mc", "mu", "q"]
-ORBIT_FIELDS  = ["eccentricity", "inclination", "semimajor_axis", "separation", "orb_period", "orb_period_epoch"]
+ORBIT_FIELDS  = ["eccentricity", "inclination", "semimajor_axis", "separation", "angular_separation", "paper_redshift", "orb_period", "orb_period_epoch"]
 GW_FIELDS     = ["gw_strain", "gw_inspiral_timescale"]
 
 FLOAT_FIELDS = MASS_FIELDS + ORBIT_FIELDS + GW_FIELDS
@@ -131,6 +133,8 @@ FLOAT_FIELD_LABELS = {
     "inclination":           "Inclination",
     "semimajor_axis":        "Semimajor Axis",
     "separation":            "Separation",
+    "angular_separation":    "Angular Separation",
+    "paper_redshift":        "Paper Redshift",
     "orb_period":         "Orbital Period",
     "orb_period_epoch":   "Period Epoch",
     "gw_strain":             "log(GW Strain)",
@@ -178,7 +182,8 @@ _DISPLAY_FORMATS = {
     "mc":         "{:.2f}",
     "mu":         "{:.2f}",
     "q":          "{:.4f}",
-    "eccentricity": "{:.2f}",
+    "paper_redshift": "{:.4f}",
+    "orb_period_epoch": "{:.1f}",
     "gw_strain":  "{:.4f}",
     # add more keys as needed
 }
@@ -423,6 +428,8 @@ def binary_model_search(request):
                 "inclination": model.inclination,
                 "semimajor_axis": model.semimajor_axis,
                 "separation": model.separation,
+                "angular_separation": model.angular_separation,
+                "paper_redshift": model.paper_redshift,
                 "orb_period": model.orb_period,
                 "orb_period_epoch": model.orb_period_epoch,
                 "gw_strain": model.gw_strain,
