@@ -96,72 +96,64 @@ EVIDENCE_CATEGORY_MAP = {
     "spectral_line_variability": EvidenceCategory.SPECTRAL_LINE_VARIABILITY,
     "spectral_line_snapshot": EvidenceCategory.SPECTRAL_LINE_SNAPSHOT,
     "continuum_variability": EvidenceCategory.CONTINUUM_VARIABILITY,
-    "spatially_resolved_offset_or_dual_agn": EvidenceCategory.SPATIALLY_RESOLVED_OFFSET_OR_DUAL_AGN,
+    "spatially_resolved_offset_or_dual_AGN": EvidenceCategory.SPATIALLY_RESOLVED_OFFSET_OR_DUAL_AGN,
     "pc_jet_morphology": EvidenceCategory.PC_JET_MORPHOLOGY,
     "kpc_jet_morphology": EvidenceCategory.KPC_JET_MORPHOLOGY,
     "host_galaxy": EvidenceCategory.HOST_GALAXY,
-    "gravitational_wave": EvidenceCategory.GRAVITATIONAL_WAVE,
-    "sed_feature": EvidenceCategory.SED_FEATURE,
-    # Aliases used in Google Sheets / evidence-categories file
-    "emission_line_variability": EvidenceCategory.SPECTRAL_LINE_VARIABILITY,
-    "emission_line_snapshot": EvidenceCategory.SPECTRAL_LINE_SNAPSHOT,
-    "continuum_flux_variations": EvidenceCategory.CONTINUUM_VARIABILITY,
-    "spatially_resolved_offset_or_dual_active_nucleus": EvidenceCategory.SPATIALLY_RESOLVED_OFFSET_OR_DUAL_AGN,
-    "pc_scale_jet_features": EvidenceCategory.PC_JET_MORPHOLOGY,
-    "large_scale_jet_features": EvidenceCategory.KPC_JET_MORPHOLOGY,
-    "kpc_scale_jet_features": EvidenceCategory.KPC_JET_MORPHOLOGY,
-    "galaxy_features": EvidenceCategory.HOST_GALAXY,
-    "gravitational_wave_emission": EvidenceCategory.GRAVITATIONAL_WAVE,
-    "broad_band_sed": EvidenceCategory.SED_FEATURE,
+    "gravitational_waves": EvidenceCategory.GRAVITATIONAL_WAVES,
+    "SED_feature": EvidenceCategory.SED_FEATURE,
 }
 
 # Canonical subcategories per category, seeded if the table is empty.
 # Keys are the file/sheet category names; values map to DB EvidenceCategory
 # via EVIDENCE_CATEGORY_MAP above.
 EVIDENCE_SUBCATEGORIES = {
-    "emission_line_variability": [
-        "broad-line velocity shifts",
-        "narrow-line velocity shifts",
+    "spectral_line_variability": [
+        "Broad-line velocity shifts",
+        "Narrow-line velocity shifts",
+        "Other BLR/NLR (e.g. sudden appearance of additional line feature)",
     ],
-    "emission_line_snapshot": [
-        "multiple narrow-line peaks",
-        "multiple broad-line peaks",
-        "other abnormal blr (e.g. asymmetries)",
-        "other abnormal nlr",
+    "spectral_line_snapshot": [
+        "Multiple narrow-line peaks",
+        "Multiple broad-line peaks",
+        "Other abnormal BLR or NLR (e.g. asymmetries)",
     ],
-    "continuum_flux_variations": [
-        "continuous light curve variation with periodicity",
-        "discrete bursts with periodicity",
-        "correlated multi-band variations",
+    "continuum_variability": [
+        "Continuous light curve variation with periodicity",
+        "Discrete bursts with periodicity",
+        "Correlated multi-band variations",
+        "Other continuum flux variation",
     ],
-    "spatially_resolved_offset_or_dual_active_nucleus": [
-        "dual nuclei",
-        "active nucleus offset from photo/kin center",
+    "spatially_resolved_offset_or_dual_AGN": [
+        "Dual nuclei",
+        "AGN offset from photometric or kinematic center",
+        "Other resolved nucleus feature",
     ],
-    "pc_scale_jet_features": [
-        "helical structure",
-        "time-resolved helical outflow",
-        "cso/css source",
+    "pc_jet_morphology": [
+        "Helical structure",
+        "Time-resolved jet change",
+        "Other pc-scale jet feature",
     ],
-    "large_scale_jet_features": [
-        "x/s/z/helical shaped sources",
-        "spatial periodicity",
+    "kpc_jet_morphology": [
+        "X/S/Z/helical shape",
+        "Spatial periodicity",
+        "Other large-scale jet feature",
     ],
-    "galaxy_features": [
-        "morphological (tidal tails, asymmetry, etc)",
-        "flat-cored galaxy/light deficit",
-        "enhanced tidal disruption rates",
-        "very massive galaxy",
-        "other secondary merger indicators",
+    "host_galaxy": [
+        "Morphological: e.g. tidal tails, asymmetry, dual stellar core",
+        "Flat-cored galaxy/light deficit",
+        "Enhanced tidal disruption rates",
+        "Other secondary merger indicators",
     ],
-    "gravitational_wave_emission": [
-        "pta: gw memory",
-        "pta: continuous waves",
-        "space: gw memory",
-        "space: continuous waves",
+    "gravitational_waves": [
+        "PTA: GW memory",
+        "PTA: Continuous waves",
+        "Space: GW memory",
+        "Space: Continuous waves",
+        "Other GW emission",
     ],
-    "broad_band_sed": [
-        "n/a",
+    "SED_feature": [
+        "Other broad-band SED feature",
     ],
 }
 

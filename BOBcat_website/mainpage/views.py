@@ -68,7 +68,7 @@ _CATEGORY_TILES = {
     'pc_jet_morphology':                    "mainpage/tiles/tile_pc_jet_morphology.png",
     'kpc_jet_morphology':                   "mainpage/tiles/tile_kpc_jet_morphology.png",
     'host_galaxy':                          "mainpage/tiles/tile_host_galaxy.png",
-    'gravitational_wave':                   "mainpage/tiles/tile_gravitational_waves.png",
+    'gravitational_waves':                  "mainpage/tiles/tile_gravitational_waves.png",
     'SED_feature':                          "mainpage/tiles/tile_spectral_continuum.png",
 }
 _CATEGORY_LABELS = dict(EvidenceCategory.choices)

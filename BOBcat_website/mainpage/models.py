@@ -27,7 +27,7 @@ class EvidenceCategory(models.TextChoices):
     PC_JET_MORPHOLOGY                    = 'pc_jet_morphology',                    'pc-scale Jet Morphology'
     KPC_JET_MORPHOLOGY                   = 'kpc_jet_morphology',                   'kpc-scale Jet Morphology'
     HOST_GALAXY                          = 'host_galaxy',                          'Host Galaxy'
-    GRAVITATIONAL_WAVE                   = 'gravitational_wave',                   'Gravitational Wave'
+    GRAVITATIONAL_WAVES                  = 'gravitational_waves',                  'Gravitational Wave'
     SED_FEATURE                          = 'SED_feature',                          'SED Feature'
 
 
